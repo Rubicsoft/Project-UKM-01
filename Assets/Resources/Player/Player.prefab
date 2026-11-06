@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 7957083185319264600}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -156,6 +156,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   moveSpeed: 10
   moveFriction: 1
+  blastDuration: 5
+  blastSpeedMultiplier: 3
   cameraInitialTransform: {fileID: 5350342078534836370}
   cameraFov: 28
 --- !u!1 &2212025856459546902

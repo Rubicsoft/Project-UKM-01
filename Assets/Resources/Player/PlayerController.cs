@@ -1,10 +1,13 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering.Universal;
 
 public class PlayerController : MonoBehaviour
 {
 	[SerializeField] private float moveSpeed;
 	[SerializeField] private float moveFriction = 1f;
+	[SerializeField] private float blastDuration;
+	[SerializeField] private float blastSpeedMultiplier;
 	[SerializeField] private Transform cameraInitialTransform;
 	[SerializeField] private float cameraFov;
 
@@ -16,7 +19,11 @@ public class PlayerController : MonoBehaviour
 	private Vector3 camPivotTransform;
 	private Vector3 currentCamPosition;
 
+	private int orbCount = 0;
+	private bool attackMode = false;
+
 	private InputAction moveInput;
+	private InputAction attackModeInput;
 
 	private void Awake()
 	{
@@ -37,24 +44,33 @@ public class PlayerController : MonoBehaviour
 
 			playerCam.clearFlags = CameraClearFlags.Skybox;
 			playerCam.fieldOfView = cameraFov;
+			UniversalAdditionalCameraData cameraData = playerCam.GetUniversalAdditionalCameraData();
+			cameraData.renderPostProcessing = true;
+			cameraData.antialiasing = AntialiasingMode.FastApproximateAntialiasing;
 		}
 		else Debug.LogError("No camera initial transform is available");
+
+		moveInput = InputSystem.actions.FindAction("Move");
+		attackModeInput = InputSystem.actions.FindAction("Attack");
 	}
 
 	private void OnEnable()
 	{
 		EventBus.SetPlayerActive += gameObject.SetActive;
+		EventBus.IncreaseOrb += AddOrbCount;
+		attackModeInput.performed += AttackModeActive;
 	}
 
 	private void OnDisable()
 	{
 		EventBus.SetPlayerActive -= gameObject.SetActive;
+		EventBus.IncreaseOrb -= AddOrbCount;
+		attackModeInput.performed -= AttackModeActive;
 	}
 
 	private void Start()
 	{
-		moveInput = InputSystem.actions.FindAction("Move");
-		moveInput.Enable();
+
 	}
 
 	private void Update()
@@ -70,7 +86,8 @@ public class PlayerController : MonoBehaviour
 			Debug.LogError("PlayerController.moveFriction is 0. Movement can\'t be executed.");
 
 		moveFriction = Mathf.Abs(moveFriction);
-		bodyVelocity = Vector2.Lerp(bodyVelocity, inputDir * moveSpeed, Time.fixedDeltaTime * moveFriction);
+		float _moveSpeed = (attackMode && blastSpeedMultiplier > 1f) ? moveSpeed * blastSpeedMultiplier : moveSpeed;
+		bodyVelocity = Vector2.Lerp(bodyVelocity, inputDir * _moveSpeed, Time.fixedDeltaTime * moveFriction);
 		bodyRigidBody.linearVelocity = new Vector3(bodyVelocity.x, bodyRigidBody.linearVelocity.y, bodyVelocity.y);
 	}
 
@@ -81,5 +98,24 @@ public class PlayerController : MonoBehaviour
 		currentCamPosition = Vector3.Lerp(currentCamPosition, _camPosition, Time.deltaTime * 5f);
 		playerCameraObj.transform.position = currentCamPosition;
 		playerCameraObj.transform.LookAt(gameObject.transform, Vector3.up);
+	}
+
+	public void AddOrbCount()
+	{
+		orbCount++;
+		Debug.Log("ORB: " + orbCount.ToString());
+	}
+
+	private async void AttackModeActive(InputAction.CallbackContext context)
+	{
+		const int ORB_REQUIRED = 5;
+
+		if (attackMode || orbCount < ORB_REQUIRED) return;
+
+		attackMode = true;
+		orbCount -= ORB_REQUIRED;
+		Debug.Log("ORB " + orbCount.ToString());
+		await Awaitable.WaitForSecondsAsync(blastDuration);
+		attackMode = false;
 	}
 }

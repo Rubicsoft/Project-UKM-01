@@ -5,7 +5,9 @@ public class EventBus : MonoBehaviour
 {
 	public static EventBus Instance { get; private set; }
 
-	public static event Action<bool> SetPlayerActive;
+
+	public static Action<bool> SetPlayerActive;
+	public static Action IncreaseOrb;
 
 
 	private void Start()
