@@ -2,12 +2,13 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : EntityBehaviour
 {
 	[SerializeField] private float moveSpeed;
 	[SerializeField] private float moveFriction = 1f;
 	[SerializeField] private float blastDuration;
 	[SerializeField] private float blastSpeedMultiplier;
+	[SerializeField] private int minRequiredBlastOrb;
 	[SerializeField] private Transform cameraInitialTransform;
 	[SerializeField] private float cameraFov;
 
@@ -18,9 +19,6 @@ public class PlayerController : MonoBehaviour
 	private Vector2 bodyVelocity;
 	private Vector3 camPivotTransform;
 	private Vector3 currentCamPosition;
-
-	private int orbCount = 0;
-	private bool attackMode = false;
 
 	private InputAction moveInput;
 	private InputAction attackModeInput;
@@ -57,14 +55,14 @@ public class PlayerController : MonoBehaviour
 	private void OnEnable()
 	{
 		EventBus.SetPlayerActive += gameObject.SetActive;
-		EventBus.IncreaseOrb += AddOrbCount;
+		// EventBus.IncreaseOrb += AddOrbCount;
 		attackModeInput.performed += AttackModeActive;
 	}
 
 	private void OnDisable()
 	{
 		EventBus.SetPlayerActive -= gameObject.SetActive;
-		EventBus.IncreaseOrb -= AddOrbCount;
+		// EventBus.IncreaseOrb -= AddOrbCount;
 		attackModeInput.performed -= AttackModeActive;
 	}
 
@@ -100,20 +98,18 @@ public class PlayerController : MonoBehaviour
 		playerCameraObj.transform.LookAt(gameObject.transform, Vector3.up);
 	}
 
-	public void AddOrbCount()
-	{
-		orbCount++;
-		Debug.Log("ORB: " + orbCount.ToString());
-	}
+	// public void AddOrbCount()
+	// {
+	// 	orbCount++;
+	// 	Debug.Log("ORB: " + orbCount.ToString());
+	// }
 
 	private async void AttackModeActive(InputAction.CallbackContext context)
 	{
-		const int ORB_REQUIRED = 5;
-
-		if (attackMode || orbCount < ORB_REQUIRED) return;
+		if (attackMode || orbCount < minRequiredBlastOrb) return;
 
 		attackMode = true;
-		orbCount -= ORB_REQUIRED;
+		orbCount -= minRequiredBlastOrb;
 		Debug.Log("ORB " + orbCount.ToString());
 		await Awaitable.WaitForSecondsAsync(blastDuration);
 		attackMode = false;
