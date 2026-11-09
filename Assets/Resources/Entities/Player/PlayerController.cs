@@ -15,8 +15,6 @@ public class PlayerController : EntityBehaviour
 	private Rigidbody bodyRigidBody;
 	private GameObject playerCameraObj;
 	private Camera playerCam;
-
-	private Vector2 bodyVelocity;
 	private Vector3 camPivotTransform;
 	private Vector3 currentCamPosition;
 
@@ -26,7 +24,6 @@ public class PlayerController : EntityBehaviour
 	private void Awake()
 	{
 		bodyRigidBody = gameObject.GetComponent<Rigidbody>();
-		// bodyRigidBody ??= gameObject.AddComponent<Rigidbody>();
 
 		if (cameraInitialTransform != null)
 		{
@@ -55,15 +52,18 @@ public class PlayerController : EntityBehaviour
 	private void OnEnable()
 	{
 		EventBus.SetPlayerActive += gameObject.SetActive;
-		// EventBus.IncreaseOrb += AddOrbCount;
 		attackModeInput.performed += AttackModeActive;
 	}
 
 	private void OnDisable()
 	{
 		EventBus.SetPlayerActive -= gameObject.SetActive;
-		// EventBus.IncreaseOrb -= AddOrbCount;
 		attackModeInput.performed -= AttackModeActive;
+	}
+
+	private void OnTriggerEnter(Collider other)
+	{
+		AddOrbCount(other.gameObject);
 	}
 
 	private void Start()
@@ -78,15 +78,12 @@ public class PlayerController : EntityBehaviour
 
 	private void FixedUpdate()
 	{
-		Vector2 inputDir = moveInput.ReadValue<Vector2>().normalized;
-
-		if (moveFriction == 0f)
-			Debug.LogError("PlayerController.moveFriction is 0. Movement can\'t be executed.");
-
-		moveFriction = Mathf.Abs(moveFriction);
-		float _moveSpeed = (attackMode && blastSpeedMultiplier > 1f) ? moveSpeed * blastSpeedMultiplier : moveSpeed;
-		bodyVelocity = Vector2.Lerp(bodyVelocity, inputDir * _moveSpeed, Time.fixedDeltaTime * moveFriction);
-		bodyRigidBody.linearVelocity = new Vector3(bodyVelocity.x, bodyRigidBody.linearVelocity.y, bodyVelocity.y);
+		EntityMovementHandling(
+			bodyRigidBody,
+			moveInput.ReadValue<Vector2>().normalized,
+			moveSpeed, moveFriction,
+			blastSpeedMultiplier
+		);
 	}
 
 
@@ -98,20 +95,8 @@ public class PlayerController : EntityBehaviour
 		playerCameraObj.transform.LookAt(gameObject.transform, Vector3.up);
 	}
 
-	// public void AddOrbCount()
-	// {
-	// 	orbCount++;
-	// 	Debug.Log("ORB: " + orbCount.ToString());
-	// }
-
-	private async void AttackModeActive(InputAction.CallbackContext context)
+	private void AttackModeActive(InputAction.CallbackContext context)
 	{
-		if (attackMode || orbCount < minRequiredBlastOrb) return;
-
-		attackMode = true;
-		orbCount -= minRequiredBlastOrb;
-		Debug.Log("ORB " + orbCount.ToString());
-		await Awaitable.WaitForSecondsAsync(blastDuration);
-		attackMode = false;
+		ActivateBlastMode(blastDuration, minRequiredBlastOrb);
 	}
 }

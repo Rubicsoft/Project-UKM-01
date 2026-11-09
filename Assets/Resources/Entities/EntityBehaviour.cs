@@ -2,22 +2,54 @@ using UnityEngine;
 
 public class EntityBehaviour : MonoBehaviour
 {
-	public int orbCount = 0;
-	public bool attackMode = false;
+	protected int orbCount;
+	protected bool attackMode = false;
 
-	private void OnEnable()
+	private Vector2 bodyVelocity;
+	private bool blastMode;
+	private TagHandle orbTag;
+
+	private void Awake()
 	{
-		EventBus.IncreaseOrb += AddOrbCount;
+		orbTag = TagHandle.GetExistingTag("Orb");
 	}
 
-	private void OnDisable()
+	public void EntityMovementHandling(
+		Rigidbody bodyRigidBody,
+		Vector2 inputDir,
+		float moveSpeed,
+		float moveFriction = 1f,
+		float blastSpeedMultiplier = 2f
+	)
 	{
-		EventBus.IncreaseOrb -= AddOrbCount;
+		if (moveFriction == 0f)
+			Debug.LogError("EntityBehaviour.moveFriction is 0. Movement can\'t be executed.");
+
+		float _moveSpeed = (blastMode && blastSpeedMultiplier > 1f) ? moveSpeed * blastSpeedMultiplier : moveSpeed;
+
+		moveFriction = Mathf.Abs(moveFriction);
+		bodyVelocity = Vector2.Lerp(bodyVelocity, inputDir * _moveSpeed, Time.fixedDeltaTime * moveFriction);
+		bodyRigidBody.linearVelocity = new Vector3(bodyVelocity.x, bodyRigidBody.linearVelocity.y, bodyVelocity.y);
 	}
 
-	private void AddOrbCount()
+	protected void AddOrbCount(GameObject orbObject)
 	{
+		if (orbObject.CompareTag(orbTag)) return;
+
 		orbCount++;
+		EventBus.IncreaseOrb?.Invoke();
 		Debug.Log("ORB: " + orbCount.ToString());
+	}
+
+	protected async void ActivateBlastMode(float blastDuration, int minRequiredBlastOrb)
+	{
+		Debug.Log("ORB COUNT FOR BLAST: " + orbCount.ToString());
+		if (blastMode || orbCount < minRequiredBlastOrb) return;
+		Debug.Log("ATTACK MODE TRIGGERED");
+
+		blastMode = true;
+		orbCount -= minRequiredBlastOrb;
+		await Awaitable.WaitForSecondsAsync(blastDuration);
+		blastMode = false;
 	}
 }
