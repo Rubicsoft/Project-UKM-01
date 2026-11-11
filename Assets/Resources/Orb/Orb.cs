@@ -1,8 +1,11 @@
+using System.Linq;
 using UnityEngine;
 
 public class Orb : MonoBehaviour
 {
 	[SerializeField] private float obtainedWaitTime;
+
+	public bool orbActive { get; private set; } = true;
 
 	private Collider orbCollider;
 	private TagHandle playerTag;
@@ -32,10 +35,12 @@ public class Orb : MonoBehaviour
 		Renderer renderer = GetComponent<Renderer>();
 		renderer.enabled = false;
 		orbCollider.enabled = false;
+		orbActive = false;
 
 		await Awaitable.WaitForSecondsAsync(obtainedWaitTime);
 
 		renderer.enabled = true;
 		orbCollider.enabled = true;
+		orbActive = true;
 	}
 }

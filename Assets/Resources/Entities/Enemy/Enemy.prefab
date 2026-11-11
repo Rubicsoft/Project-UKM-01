@@ -288,4 +288,8 @@ MonoBehaviour:
   blastDuration: 5
   blastSpeedMultiplier: 3
   minRequiredBlastOrb: 5
+  targetDetectionRadius: 40
+  targetDetectionLayer:
+    serializedVersion: 2
+    m_Bits: 4294967295
   blastAudio: {fileID: 3620683723435627599}

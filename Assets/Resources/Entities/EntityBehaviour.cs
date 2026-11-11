@@ -4,13 +4,19 @@ public class EntityBehaviour : MonoBehaviour
 {
 	protected int orbCount;
 	protected bool attackMode = false;
+	protected bool blastMode = false;
+
+	protected TagHandle playerTag;
+	protected TagHandle enemyTag;
+	protected TagHandle orbTag;
 
 	private Vector2 bodyVelocity;
-	private bool blastMode;
-	private TagHandle orbTag;
+
 
 	protected virtual void Awake()
 	{
+		playerTag = TagHandle.GetExistingTag("Player");
+		enemyTag = TagHandle.GetExistingTag("Enemy");
 		orbTag = TagHandle.GetExistingTag("Orb");
 	}
 

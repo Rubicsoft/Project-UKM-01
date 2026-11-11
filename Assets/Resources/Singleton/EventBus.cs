@@ -10,7 +10,7 @@ public class EventBus : MonoBehaviour
 	public static Action IncreaseOrb;
 
 
-	private void Start()
+	private void Awake()
 	{
 		if (Instance != null && Instance != this)
 		{
