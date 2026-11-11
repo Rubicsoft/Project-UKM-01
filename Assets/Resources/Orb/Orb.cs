@@ -6,11 +6,13 @@ public class Orb : MonoBehaviour
 
 	private Collider orbCollider;
 	private TagHandle playerTag;
+	private TagHandle enemyTag;
 	private const float rotationSpeed = 45f;
 
 	private void Start()
 	{
 		playerTag = TagHandle.GetExistingTag("Player");
+		enemyTag = TagHandle.GetExistingTag("Enemy");
 		orbCollider = gameObject.GetComponent<Collider>();
 	}
 
@@ -21,11 +23,11 @@ public class Orb : MonoBehaviour
 
 	private void OnTriggerEnter(Collider other)
 	{
-		if (!other.CompareTag(playerTag)) return;
-		OrbTimer();
+		if (!(other.CompareTag(playerTag) || other.CompareTag(enemyTag))) return;
+		OnOrbObtained();
 	}
 
-	private async void OrbTimer()
+	private async void OnOrbObtained()
 	{
 		Renderer renderer = GetComponent<Renderer>();
 		renderer.enabled = false;

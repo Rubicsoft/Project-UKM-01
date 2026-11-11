@@ -22,8 +22,10 @@ public class PlayerController : EntityBehaviour
 	private InputAction moveInput;
 	private InputAction attackModeInput;
 
-	private void Awake()
+	protected override void Awake()
 	{
+		base.Awake();
+
 		bodyRigidBody = gameObject.GetComponent<Rigidbody>();
 
 		if (cameraInitialTransform != null)
@@ -67,14 +69,10 @@ public class PlayerController : EntityBehaviour
 		AddOrbCount(other.gameObject);
 	}
 
-	private void Start()
-	{
-
-	}
-
 	private void Update()
 	{
 		CameraTransform();
+		if (GlobalTarget.Instance != null) GlobalTarget.playerPosition = transform.position;
 	}
 
 	private void FixedUpdate()

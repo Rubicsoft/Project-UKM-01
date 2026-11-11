@@ -9,12 +9,12 @@ public class EntityBehaviour : MonoBehaviour
 	private bool blastMode;
 	private TagHandle orbTag;
 
-	private void Awake()
+	protected virtual void Awake()
 	{
 		orbTag = TagHandle.GetExistingTag("Orb");
 	}
 
-	public void EntityMovementHandling(
+	protected void EntityMovementHandling(
 		Rigidbody bodyRigidBody,
 		Vector2 inputDir,
 		float moveSpeed,
@@ -34,7 +34,7 @@ public class EntityBehaviour : MonoBehaviour
 
 	protected void AddOrbCount(GameObject orbObject)
 	{
-		if (orbObject.CompareTag(orbTag)) return;
+		if (!orbObject.CompareTag(orbTag)) return;
 
 		orbCount++;
 		EventBus.IncreaseOrb?.Invoke();
