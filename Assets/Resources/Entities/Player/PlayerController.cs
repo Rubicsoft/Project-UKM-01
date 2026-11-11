@@ -9,6 +9,7 @@ public class PlayerController : EntityBehaviour
 	[SerializeField] private float blastDuration;
 	[SerializeField] private float blastSpeedMultiplier;
 	[SerializeField] private int minRequiredBlastOrb;
+	[SerializeField] private AudioSource blastAudio;
 	[SerializeField] private Transform cameraInitialTransform;
 	[SerializeField] private float cameraFov;
 
@@ -97,6 +98,6 @@ public class PlayerController : EntityBehaviour
 
 	private void AttackModeActive(InputAction.CallbackContext context)
 	{
-		ActivateBlastMode(blastDuration, minRequiredBlastOrb);
+		ActivateBlastMode(blastDuration, minRequiredBlastOrb, blastAudio);
 	}
 }
