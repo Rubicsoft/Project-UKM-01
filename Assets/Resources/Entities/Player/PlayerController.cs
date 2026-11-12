@@ -71,8 +71,12 @@ public class PlayerController : EntityBehaviour
 
 	private void Update()
 	{
-		CameraTransform();
 		if (GlobalTarget.Instance != null) GlobalTarget.playerPosition = transform.position;
+	}
+
+	private void LateUpdate()
+	{
+		CameraTransform();
 	}
 
 	private void FixedUpdate()

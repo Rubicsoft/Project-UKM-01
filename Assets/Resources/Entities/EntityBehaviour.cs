@@ -49,7 +49,6 @@ public class EntityBehaviour : MonoBehaviour
 
 	protected async void ActivateBlastMode(float blastDuration, int minRequiredBlastOrb, AudioSource blastSound = null)
 	{
-		// Debug.Log("ORB COUNT FOR BLAST: " + orbCount.ToString());
 		if (blastMode || orbCount < minRequiredBlastOrb) return;
 		Debug.Log("ATTACK MODE TRIGGERED");
 
