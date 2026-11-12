@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class EntityBehaviour : MonoBehaviour
@@ -9,6 +10,8 @@ public class EntityBehaviour : MonoBehaviour
 	protected TagHandle playerTag;
 	protected TagHandle enemyTag;
 	protected TagHandle orbTag;
+
+	public Action<GameObject> OnEntityHit;
 
 	private Vector2 bodyVelocity;
 

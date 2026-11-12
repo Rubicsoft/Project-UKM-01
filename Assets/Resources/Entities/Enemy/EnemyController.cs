@@ -26,6 +26,16 @@ public class EnemyController : EntityBehaviour
 		bodyRigidBody = gameObject.GetComponent<Rigidbody>();
 	}
 
+	private void OnEnable()
+	{
+		OnEntityHit += OnEnemyDamage;
+	}
+
+	private void OnDisable()
+	{
+		OnEntityHit -= OnEnemyDamage;
+	}
+
 	private void Update()
 	{
 		findMode = blastMode ? FindMode.Ball : FindMode.Orb;
@@ -107,5 +117,13 @@ public class EnemyController : EntityBehaviour
 			if (targetDistance <= 0.25f)
 				needTarget = true;
 		}
+	}
+
+	private void OnEnemyDamage(GameObject hitEntity)
+	{
+		if (blastMode) return;
+
+		Debug.Log($"{name} is Eliminated");
+		Destroy(gameObject);
 	}
 }
