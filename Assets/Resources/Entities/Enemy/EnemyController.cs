@@ -18,7 +18,6 @@ public class EnemyController : EntityBehaviour
 	private bool needTarget = true;
 	private Vector3 targetPosition = new();
 	private FindMode findMode;
-	// private bool blastMode = false;
 
 	protected override void Awake()
 	{
@@ -29,7 +28,6 @@ public class EnemyController : EntityBehaviour
 
 	private void Update()
 	{
-		// if (orbCount >= minRequiredBlastOrb) blastMode = true;
 		findMode = blastMode ? FindMode.Ball : FindMode.Orb;
 
 		if (GlobalTarget.Instance != null)
@@ -37,7 +35,11 @@ public class EnemyController : EntityBehaviour
 		else
 			Debug.LogWarning($"{name} has no access to GlobalTarget singleton");
 
-		if (orbCount >= minRequiredBlastOrb) ActivateBlastMode(blastDuration, minRequiredBlastOrb, blastAudio);
+		if (orbCount >= minRequiredBlastOrb)
+		{
+			ActivateBlastMode(blastDuration, minRequiredBlastOrb, blastAudio);
+			needTarget = true;
+		}
 	}
 
 	private void FixedUpdate()
@@ -61,13 +63,6 @@ public class EnemyController : EntityBehaviour
 
 	private void FindTargetPosition()
 	{
-		Collider[] hitColliders = Physics.OverlapSphere(transform.position, targetDetectionRadius, targetDetectionLayer);
-
-		Vector3 _targetPosition = new();
-		float closestDistance = Mathf.Infinity;
-		// bool targetFound = false;
-
-
 		switch (findMode)
 		{
 			case FindMode.Ball:
@@ -75,6 +70,10 @@ public class EnemyController : EntityBehaviour
 					targetPosition = GlobalTarget.playerPosition;
 				break;
 			case FindMode.Orb:
+				Collider[] hitColliders = Physics.OverlapSphere(transform.position, targetDetectionRadius, targetDetectionLayer);
+				Vector3 _targetPosition = new();
+				float closestDistance = Mathf.Infinity;
+
 				foreach (Collider _collider in hitColliders)
 				{
 					if (_collider.gameObject == this.gameObject) continue;
@@ -93,80 +92,20 @@ public class EnemyController : EntityBehaviour
 					targetPosition = _targetPosition;
 					needTarget = false;
 				}
+
 				break;
 		}
-
-
-		// foreach (Collider _collider in hitColliders)
-		// {
-		// 	if (_collider.gameObject == this.gameObject) continue;
-
-		// 	switch (findMode)
-		// 	{
-		// 		case FindMode.Orb:
-		// 			if (!_collider.CompareTag(orbTag)) continue;
-		// 			else if (!_collider.gameObject.GetComponent<Orb>().orbActive) continue;
-		// 			break;
-		// 		case FindMode.Ball:
-		// 			if (!(_collider.CompareTag(playerTag) || _collider.CompareTag(enemyTag))) continue;
-		// 			break;
-		// 		default: continue;
-		// 	}
-
-		// 	Vector3 directionToTarget = _collider.transform.position - transform.position;
-		// 	float targetDistance = directionToTarget.sqrMagnitude;
-
-		// 	if (targetDistance < closestDistance)
-		// 	{
-		// 		closestDistance = targetDistance;
-		// 		_targetPosition = _collider.transform.position;
-		// 	}
-
-		// 	targetFound = true;
-		// }
-
-		// if (targetFound) targetPosition = _targetPosition;
-		if (findMode == FindMode.Orb) needTarget = false;
-
-		Debug.Log($"{name} target position: {_targetPosition}");
 	}
 
 	private void CheckTargetCompletion()
 	{
-		// Vector3 directionToTarget = targetPosition - transform.position;
-		// float targetDistance = directionToTarget.sqrMagnitude;
-
 		if (findMode == FindMode.Orb)
 		{
 			Vector3 directionToTarget = targetPosition - transform.position;
 			float targetDistance = directionToTarget.sqrMagnitude;
 
-			if (targetDistance <= 0.128f)
+			if (targetDistance <= 0.25f)
 				needTarget = true;
 		}
-
-
-		// switch (findMode)
-		// {
-		// 	case FindMode.Orb:
-		// 		Vector3 directionToTarget = targetPosition - transform.position;
-		// 		float targetDistance = directionToTarget.sqrMagnitude;
-
-		// 		if (targetDistance <= 0.128f)
-		// 			needTarget = true;
-
-		// 		break;
-		// 	case FindMode.Ball:
-		// 		await Awaitable.WaitForSecondsAsync(blastDuration);
-		// 		blastMode = false;
-		// 		break;
-		// }
-
-
-		// if (targetDistance <= 0.128f)
-		// {
-		// 	needTarget = true;
-		// 	blastMode = false;
-		// }
 	}
 }

@@ -286,8 +286,8 @@ MonoBehaviour:
   moveSpeed: 10
   moveFriction: 1
   blastDuration: 5
-  blastSpeedMultiplier: 3
-  minRequiredBlastOrb: 5
+  blastSpeedMultiplier: 2
+  minRequiredBlastOrb: 10
   targetDetectionRadius: 40
   targetDetectionLayer:
     serializedVersion: 2
