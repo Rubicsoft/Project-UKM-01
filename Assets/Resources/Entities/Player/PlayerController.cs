@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : EntityBehaviour
 {
@@ -56,12 +57,14 @@ public class PlayerController : EntityBehaviour
 	{
 		EventBus.SetPlayerActive += gameObject.SetActive;
 		attackModeInput.performed += AttackModeActive;
+		OnEntityHit += OnPlayerDamage;
 	}
 
 	private void OnDisable()
 	{
 		EventBus.SetPlayerActive -= gameObject.SetActive;
 		attackModeInput.performed -= AttackModeActive;
+		OnEntityHit -= OnPlayerDamage;
 	}
 
 	private void OnTriggerEnter(Collider other)
@@ -101,5 +104,21 @@ public class PlayerController : EntityBehaviour
 	private void AttackModeActive(InputAction.CallbackContext context)
 	{
 		ActivateBlastMode(blastDuration, minRequiredBlastOrb, blastAudio);
+	}
+
+	private void OnPlayerDamage(GameObject hitEntity)
+	{
+		if (blastMode) return;
+
+		Debug.Log("Player died");
+
+		// SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().buildIndex, LoadSceneMode.Single);
+
+		// SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+		// #if UNITY_EDITOR
+		// 		UnityEditor.EditorApplication.isPlaying = false;
+		// #else
+		// 		Application.Quit();
+		// #endif
 	}
 }

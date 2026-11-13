@@ -3,9 +3,10 @@ using UnityEngine;
 
 public class EntityBehaviour : MonoBehaviour
 {
+	public bool blastMode { get; protected set; } = false;
+
 	protected int orbCount;
 	protected bool attackMode = false;
-	protected bool blastMode = false;
 
 	protected TagHandle playerTag;
 	protected TagHandle enemyTag;

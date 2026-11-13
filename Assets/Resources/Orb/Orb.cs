@@ -1,4 +1,3 @@
-using System.Linq;
 using UnityEngine;
 
 public class Orb : MonoBehaviour
@@ -8,15 +7,17 @@ public class Orb : MonoBehaviour
 	public bool orbActive { get; private set; } = true;
 
 	private Collider orbCollider;
+	private Renderer orbRenderer;
 	private TagHandle playerTag;
 	private TagHandle enemyTag;
 	private const float rotationSpeed = 45f;
 
-	private void Start()
+	private void Awake()
 	{
 		playerTag = TagHandle.GetExistingTag("Player");
 		enemyTag = TagHandle.GetExistingTag("Enemy");
 		orbCollider = gameObject.GetComponent<Collider>();
+		orbRenderer = gameObject.GetComponent<Renderer>();
 	}
 
 	private void Update()
@@ -32,14 +33,16 @@ public class Orb : MonoBehaviour
 
 	private async void OnOrbObtained()
 	{
-		Renderer renderer = GetComponent<Renderer>();
-		renderer.enabled = false;
+		// Renderer renderer = GetComponent<Renderer>();
+		// renderer.enabled = false;
+		orbRenderer.enabled = false;
 		orbCollider.enabled = false;
 		orbActive = false;
 
 		await Awaitable.WaitForSecondsAsync(obtainedWaitTime);
 
-		renderer.enabled = true;
+		// renderer.enabled = true;
+		orbRenderer.enabled = true;
 		orbCollider.enabled = true;
 		orbActive = true;
 	}

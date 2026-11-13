@@ -30,6 +30,8 @@ public class EntityHitbox : MonoBehaviour
 				break;
 		}
 
-		entityController.OnEntityHit?.Invoke(other.gameObject);
+		EntityBehaviour entity = other.gameObject.GetComponent<EntityBehaviour>();
+		if (entity != null && entity.blastMode)
+			entityController.OnEntityHit?.Invoke(other.gameObject);
 	}
 }
