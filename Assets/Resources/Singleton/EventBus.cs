@@ -19,7 +19,7 @@ public class EventBus : MonoBehaviour
 		}
 
 		Instance = this;
-		DontDestroyOnLoad(gameObject);
+		// DontDestroyOnLoad(gameObject);
 
 		// SetPlayerActive?.Invoke(false);
 	}

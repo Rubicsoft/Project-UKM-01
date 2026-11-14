@@ -26,6 +26,15 @@ public class EnemyController : EntityBehaviour
 		bodyRigidBody = gameObject.GetComponent<Rigidbody>();
 	}
 
+	private void Start()
+	{
+		if (GlobalVariable.Instance != null)
+		{
+			GlobalVariable.maxEnemyCount++;
+			GlobalVariable.enemyCount++;
+		}
+	}
+
 	private void OnEnable()
 	{
 		OnEntityHit += OnEnemyDamage;
@@ -40,11 +49,6 @@ public class EnemyController : EntityBehaviour
 	{
 		findMode = blastMode ? FindMode.Ball : FindMode.Orb;
 
-		if (GlobalTarget.Instance != null)
-			FollowObject(targetPosition, out moveDirection);
-		else
-			Debug.LogWarning($"{name} has no access to GlobalTarget singleton");
-
 		if (orbCount >= minRequiredBlastOrb)
 		{
 			ActivateBlastMode(blastDuration, minRequiredBlastOrb, blastAudio);
@@ -57,7 +61,8 @@ public class EnemyController : EntityBehaviour
 		if (needTarget) FindTargetPosition();
 		else CheckTargetCompletion();
 
-		Vector2 _moveDir = new (moveDirection.x, moveDirection.z);
+		Vector2 _moveDir = new(moveDirection.x, moveDirection.z);
+		FollowObject(targetPosition, out moveDirection);
 		EntityMovementHandling(bodyRigidBody, _moveDir, moveSpeed, moveFriction, blastSpeedMultiplier);
 	}
 
@@ -98,6 +103,7 @@ public class EnemyController : EntityBehaviour
 						closestDistance = targetDistance;
 						_targetPosition = _collider.transform.position;
 					}
+					else continue;
 
 					targetPosition = _targetPosition;
 					needTarget = false;
@@ -122,6 +128,8 @@ public class EnemyController : EntityBehaviour
 	private void OnEnemyDamage(GameObject hitEntity)
 	{
 		if (blastMode) return;
+
+		if (GlobalVariable.Instance != null) GlobalVariable.enemyCount--;
 
 		Debug.Log($"{name} is Eliminated");
 		Destroy(gameObject);

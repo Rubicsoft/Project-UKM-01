@@ -373,6 +373,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2693388517653325100}
   - component: {fileID: 2760516220384228532}
+  - component: {fileID: 6734273016709548280}
   m_Layer: 5
   m_Name: HUD UIDocument
   m_TagString: Untagged
@@ -418,6 +419,18 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &6734273016709548280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1446728836041082826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f11acc5108054f4b8342eb801a6195d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HUD
 --- !u!1 &2212025856459546902
 GameObject:
   m_ObjectHideFlags: 0

@@ -67,6 +67,11 @@ public class PlayerController : EntityBehaviour
 		OnEntityHit -= OnPlayerDamage;
 	}
 
+	private void Start()
+	{
+		if (GlobalVariable.Instance != null) GlobalVariable.playerMinRequiredOrb = minRequiredBlastOrb;
+	}
+
 	private void OnTriggerEnter(Collider other)
 	{
 		AddOrbCount(other.gameObject);
@@ -75,6 +80,7 @@ public class PlayerController : EntityBehaviour
 	private void Update()
 	{
 		if (GlobalTarget.Instance != null) GlobalTarget.playerPosition = transform.position;
+		if (GlobalVariable.Instance != null) GlobalVariable.playerOrbCount = orbCount;
 	}
 
 	private void LateUpdate()
@@ -104,6 +110,12 @@ public class PlayerController : EntityBehaviour
 	private void AttackModeActive(InputAction.CallbackContext context)
 	{
 		ActivateBlastMode(blastDuration, minRequiredBlastOrb, blastAudio);
+
+		if (GlobalVariable.Instance != null)
+		{
+			GlobalVariable.playerOrbCount = orbCount;
+			// Debug.Log($"Player activated blast mode in {GlobalVariable.playerOrbCount}/{GlobalVariable.playerMinRequiredOrb}");
+		}
 	}
 
 	private void OnPlayerDamage(GameObject hitEntity)

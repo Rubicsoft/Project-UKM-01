@@ -1,0 +1,9 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="MainPanel" style="flex-grow: 1; align-items: center; justify-content: center; align-self: stretch; color: rgb(255, 255, 255); -unity-text-align: middle-center; font-size: 32px; -unity-font-definition: url(&quot;project://database/Assets/Assets/Font/Oxanium-SemiBold.ttf?fileID=12800000&amp;guid=4be6ca20c7590394d96aa1c366f8d49a&amp;type=3#Oxanium-SemiBold&quot;); background-color: rgba(255, 0, 0, 0.251);">
+        <ui:Label text="BALL BLASTED" name="GO_Title" style="font-size: 96px; border-bottom-width: 42px; -unity-font-style: bold;"/>
+        <ui:GroupBox style="flex-direction: row;">
+            <ui:Label text="R" name="Restart_Key" style="-unity-font-style: bold; background-color: rgb(255, 255, 255); color: rgb(0, 0, 0); padding-left: 24px; padding-right: 24px; padding-top: 20px; padding-bottom: 20px; border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px;"/>
+            <ui:Label text="Restart Game" name="Restart_Info" style="margin-left: 32px;"/>
+        </ui:GroupBox>
+    </ui:VisualElement>
+</ui:UXML>

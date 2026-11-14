@@ -1,5 +1,14 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement style="flex-grow: 1; justify-content: flex-end; align-self: stretch;">
-        <ui:Label text="Elite Blast Ball Alpha Development&#10;REMI Games" style="-unity-text-align: middle-center; font-size: 16px; color: rgb(255, 255, 255); align-content: auto; bottom: 5%; -unity-font-definition: url(&quot;project://database/Library/unity%20default%20resources?fileID=10102&amp;guid=0000000000000000e000000000000000&amp;type=0#LegacyRuntime&quot;); -unity-font-style: bold;"/>
+    <ui:VisualElement style="flex-grow: 1; justify-content: flex-start; align-self: stretch; -unity-font-definition: url(&quot;project://database/Assets/Assets/Font/Oxanium-SemiBold.ttf?fileID=12800000&amp;guid=4be6ca20c7590394d96aa1c366f8d49a&amp;type=3#Oxanium-SemiBold&quot;); -unity-font-style: normal; font-size: 36px;">
+        <ui:GroupBox style="color: rgb(255, 255, 255); flex-direction: row; justify-content: space-evenly; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; margin-top: 64px; margin-right: 0; margin-bottom: 0; margin-left: 0; -unity-text-align: middle-center;">
+            <ui:GroupBox name="OrbInfo" style="flex-direction: row;">
+                <ui:Label text="ORB" name="OrbCount_Info" style="padding-right: 50px;"/>
+                <ui:Label text="0/5" name="OrbCount" data-source="" style="background-color: rgb(0, 0, 0); margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 10px; padding-right: 20px; padding-bottom: 10px; padding-left: 20px; border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; font-size: 42px; -unity-font-definition: url(&quot;project://database/Assets/Assets/Font/Oxanium-Bold.ttf?fileID=12800000&amp;guid=e6f12569c00f6f64a9c76b7e94fbed94&amp;type=3#Oxanium-Bold&quot;);"/>
+            </ui:GroupBox>
+            <ui:GroupBox name="EnemyInfo" style="flex-direction: row;">
+                <ui:Label text="ENEMY" name="EnemyCount_Info" style="padding-right: 50px;"/>
+                <ui:Label text="0/5" name="EnemyCount" style="background-color: rgb(0, 0, 0); padding-left: 20px; padding-right: 20px; padding-top: 10px; padding-bottom: 10px; border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; font-size: 42px; -unity-font-definition: url(&quot;project://database/Assets/Assets/Font/Oxanium-Bold.ttf?fileID=12800000&amp;guid=e6f12569c00f6f64a9c76b7e94fbed94&amp;type=3#Oxanium-Bold&quot;);"/>
+            </ui:GroupBox>
+        </ui:GroupBox>
     </ui:VisualElement>
 </ui:UXML>
