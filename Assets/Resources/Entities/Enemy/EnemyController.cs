@@ -47,6 +47,8 @@ public class EnemyController : EntityBehaviour
 
 	private void Update()
 	{
+		if (GlobalVariable.Instance != null) if (!GlobalVariable.gameStarted) return;
+
 		findMode = blastMode ? FindMode.Ball : FindMode.Orb;
 
 		if (orbCount >= minRequiredBlastOrb)
@@ -58,6 +60,8 @@ public class EnemyController : EntityBehaviour
 
 	private void FixedUpdate()
 	{
+		if (GlobalVariable.Instance != null) if (!GlobalVariable.gameStarted) return;
+
 		if (needTarget) FindTargetPosition();
 		else CheckTargetCompletion();
 

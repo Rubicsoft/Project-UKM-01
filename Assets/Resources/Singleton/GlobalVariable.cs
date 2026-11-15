@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GlobalVariable : MonoBehaviour
 {
@@ -11,6 +13,17 @@ public class GlobalVariable : MonoBehaviour
 	public static int playerOrbCount = 0;
 	public static int playerMinRequiredOrb = 0;
 
+	public static bool playerMovable = false;
+	public static bool gameStarted = false;
+	public static bool gameOver = false;
+
+	// Global events
+	public static Action OnGameStarted;
+	public static Action OnGameOver;
+	public static Action ResetGameState;
+
+	// Game input
+	private InputAction startGameInput;
 
 	private void Awake()
 	{
@@ -21,5 +34,27 @@ public class GlobalVariable : MonoBehaviour
 		}
 
 		Instance = this;
+
+		startGameInput = InputSystem.actions?.FindAction("Start");
+	}
+
+	private void OnEnable()
+	{
+		startGameInput.performed += StartGame;
+	}
+
+	private void OnDisable()
+	{
+		startGameInput.performed -= StartGame;
+	}
+
+	private void StartGame(InputAction.CallbackContext context)
+	{
+		if (gameStarted) return;
+
+		gameStarted = true;
+		playerMovable = true;
+		OnGameStarted?.Invoke();
+		Debug.Log("GAME STARTED!");
 	}
 }

@@ -57,7 +57,23 @@ public class HUD : MonoBehaviour
 		{
 			CacheUIElement();
 			BindUIElement();
+
+			if (GlobalVariable.Instance != null)
+				// rootVisualElement.SetEnabled(GlobalVariable.gameStarted);
+				rootVisualElement.visible = GlobalVariable.gameStarted;
 		}
+	}
+
+	private void OnEnable()
+	{
+		GlobalVariable.OnGameStarted += EnableHUD;
+		GlobalVariable.OnGameOver += DisableHUDOnGameOver;
+	}
+
+	private void OnDisable()
+	{
+		GlobalVariable.OnGameStarted -= EnableHUD;
+		GlobalVariable.OnGameOver -= DisableHUDOnGameOver;
 	}
 
 	private void Update()
@@ -90,6 +106,16 @@ public class HUD : MonoBehaviour
 			dataSourcePath = new PropertyPath(nameof(enemyCountString)),
 			bindingMode = BindingMode.ToTarget
 		});
+	}
+
+	private void EnableHUD()
+	{
+		rootVisualElement.visible = true;
+	}
+
+	private void DisableHUDOnGameOver()
+	{
+		rootVisualElement.visible = false;
 	}
 
 	private string UpdateUICountValue(int currentValue, int maxValue)

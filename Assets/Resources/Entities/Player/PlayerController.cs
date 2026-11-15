@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
-using UnityEngine.SceneManagement;
 
 public class PlayerController : EntityBehaviour
 {
@@ -15,10 +14,13 @@ public class PlayerController : EntityBehaviour
 	[SerializeField] private float cameraFov;
 
 	private Rigidbody bodyRigidBody;
+	private Collider bodyCollider;
+	private Renderer playerRenderer;
 	private GameObject playerCameraObj;
 	private Camera playerCam;
 	private Vector3 camPivotTransform;
 	private Vector3 currentCamPosition;
+	private bool cameraFollow = true;
 
 	private InputAction moveInput;
 	private InputAction attackModeInput;
@@ -28,6 +30,8 @@ public class PlayerController : EntityBehaviour
 		base.Awake();
 
 		bodyRigidBody = gameObject.GetComponent<Rigidbody>();
+		bodyCollider = gameObject.GetComponent<Collider>();
+		playerRenderer = gameObject.GetComponent<Renderer>();
 
 		if (cameraInitialTransform != null)
 		{
@@ -90,6 +94,8 @@ public class PlayerController : EntityBehaviour
 
 	private void FixedUpdate()
 	{
+		if (GlobalVariable.Instance != null) if (!GlobalVariable.playerMovable) return;
+
 		EntityMovementHandling(
 			bodyRigidBody,
 			moveInput.ReadValue<Vector2>().normalized,
@@ -101,6 +107,8 @@ public class PlayerController : EntityBehaviour
 
 	private void CameraTransform()
 	{
+		if (!cameraFollow) return;
+
 		Vector3 _camPosition = transform.position + camPivotTransform;
 		currentCamPosition = Vector3.Lerp(currentCamPosition, _camPosition, Time.deltaTime * 5f);
 		playerCameraObj.transform.position = currentCamPosition;
@@ -109,28 +117,27 @@ public class PlayerController : EntityBehaviour
 
 	private void AttackModeActive(InputAction.CallbackContext context)
 	{
+		if (GlobalVariable.Instance != null) if (!GlobalVariable.playerMovable) return;
+
 		ActivateBlastMode(blastDuration, minRequiredBlastOrb, blastAudio);
 
-		if (GlobalVariable.Instance != null)
-		{
-			GlobalVariable.playerOrbCount = orbCount;
-			// Debug.Log($"Player activated blast mode in {GlobalVariable.playerOrbCount}/{GlobalVariable.playerMinRequiredOrb}");
-		}
+		// if (GlobalVariable.Instance != null)
+			// GlobalVariable.playerOrbCount = orbCount;
 	}
 
 	private void OnPlayerDamage(GameObject hitEntity)
 	{
 		if (blastMode) return;
 
+		playerRenderer.enabled = false;
+		cameraFollow = false;
+
+		if (GlobalVariable.Instance != null)
+		{
+			GlobalVariable.playerMovable = false;
+			GlobalVariable.OnGameOver?.Invoke();
+		}
+
 		Debug.Log("Player died");
-
-		// SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().buildIndex, LoadSceneMode.Single);
-
-		// SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-		// #if UNITY_EDITOR
-		// 		UnityEditor.EditorApplication.isPlaying = false;
-		// #else
-		// 		Application.Quit();
-		// #endif
 	}
 }
