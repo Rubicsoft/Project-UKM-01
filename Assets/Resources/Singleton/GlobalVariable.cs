@@ -40,11 +40,13 @@ public class GlobalVariable : MonoBehaviour
 
 	private void OnEnable()
 	{
+		ResetGameState += OnGameStateReset;
 		startGameInput.performed += StartGame;
 	}
 
 	private void OnDisable()
 	{
+		ResetGameState -= OnGameStateReset;
 		startGameInput.performed -= StartGame;
 	}
 
@@ -56,5 +58,18 @@ public class GlobalVariable : MonoBehaviour
 		playerMovable = true;
 		OnGameStarted?.Invoke();
 		Debug.Log("GAME STARTED!");
+	}
+
+	private void OnGameStateReset()
+	{
+		if (!gameOver) return;
+
+		playerMovable = false;
+		gameStarted = false;
+		gameOver = false;
+
+		enemyCount = maxEnemyCount;
+
+		Debug.Log("Game state reset");
 	}
 }

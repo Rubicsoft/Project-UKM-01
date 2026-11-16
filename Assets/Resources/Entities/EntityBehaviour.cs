@@ -5,6 +5,7 @@ public class EntityBehaviour : MonoBehaviour
 {
 	public bool blastMode { get; protected set; } = false;
 
+	protected bool entityActive = true;
 	protected int orbCount;
 	protected bool attackMode = false;
 
@@ -15,6 +16,7 @@ public class EntityBehaviour : MonoBehaviour
 	public Action<GameObject> OnEntityHit;
 
 	private Vector2 bodyVelocity;
+	private Vector3 entityOrigin;
 
 
 	protected virtual void Awake()
@@ -22,6 +24,29 @@ public class EntityBehaviour : MonoBehaviour
 		playerTag = TagHandle.GetExistingTag("Player");
 		enemyTag = TagHandle.GetExistingTag("Enemy");
 		orbTag = TagHandle.GetExistingTag("Orb");
+	}
+
+	private void Start()
+	{
+		entityOrigin = transform.position;
+		if (GlobalVariable.Instance != null) entityActive = false;
+	}
+
+	private void OnEnable()
+	{
+		GlobalVariable.OnGameStarted += OnEntityEnabled;
+		GlobalVariable.ResetGameState += OnGameStateReset;
+	}
+
+	private void OnDisable()
+	{
+		GlobalVariable.OnGameStarted -= OnEntityEnabled;
+		GlobalVariable.ResetGameState -= OnGameStateReset;
+	}
+
+	private void OnEntityEnabled()
+	{
+		entityActive = true;
 	}
 
 	protected void EntityMovementHandling(
@@ -32,6 +57,8 @@ public class EntityBehaviour : MonoBehaviour
 		float blastSpeedMultiplier = 2f
 	)
 	{
+		if (!entityActive) return;
+
 		if (moveFriction == 0f)
 			Debug.LogError("EntityBehaviour.moveFriction is 0. Movement can\'t be executed.");
 
@@ -53,7 +80,9 @@ public class EntityBehaviour : MonoBehaviour
 
 	protected async void ActivateBlastMode(float blastDuration, int minRequiredBlastOrb, AudioSource blastSound = null)
 	{
+		if (!entityActive) return;
 		if (blastMode || orbCount < minRequiredBlastOrb) return;
+
 		Debug.Log("ATTACK MODE TRIGGERED");
 
 		blastMode = true;
@@ -62,5 +91,16 @@ public class EntityBehaviour : MonoBehaviour
 
 		await Awaitable.WaitForSecondsAsync(blastDuration);
 		blastMode = false;
+	}
+
+	private void OnGameStateReset()
+	{
+		entityActive = true;
+		orbCount = 0;
+		attackMode = false;
+		bodyVelocity = Vector2.zero;
+		transform.position = entityOrigin;
+
+		Debug.Log($"{name} state reset");
 	}
 }

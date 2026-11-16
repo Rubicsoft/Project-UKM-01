@@ -1,9 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ui:UXML
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xmlns:ui="UnityEngine.UIElements"
-    xmlns:uie="UnityEditor.UIElements"
-    xsi:noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd"
->
-    
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement style="flex-grow: 1; align-self: stretch; align-items: center; justify-content: space-evenly; color: rgb(255, 255, 255); font-size: 32px; -unity-font-definition: url(&quot;project://database/Assets/Assets/Font/Oxanium-SemiBold.ttf?fileID=12800000&amp;guid=4be6ca20c7590394d96aa1c366f8d49a&amp;type=3#Oxanium-SemiBold&quot;);">
+        <ui:GroupBox style="flex-direction: row;">
+            <ui:Label text="Elite Blast Ball" style="font-size: 180px; -unity-font-definition: url(&quot;project://database/Assets/Assets/Font/Oxanium-Bold.ttf?fileID=12800000&amp;guid=e6f12569c00f6f64a9c76b7e94fbed94&amp;type=3#Oxanium-Bold&quot;); -unity-font-style: italic;"/>
+            <ui:Label text="O" style="font-size: 180px; -unity-font-definition: url(&quot;project://database/Assets/Assets/Font/Oxanium-Bold.ttf?fileID=12800000&amp;guid=e6f12569c00f6f64a9c76b7e94fbed94&amp;type=3#Oxanium-Bold&quot;); -unity-font-style: normal; background-color: rgb(255, 255, 255); border-top-left-radius: 120px; border-top-right-radius: 120px; border-bottom-right-radius: 120px; border-bottom-left-radius: 120px; padding-top: 0; padding-right: 32px; padding-bottom: 0; padding-left: 32px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 64px;"/>
+        </ui:GroupBox>
+        <ui:GroupBox style="flex-direction: row; -unity-text-align: middle-center;">
+            <ui:Label text="Press" style="margin-top: 0; margin-right: 12px; margin-bottom: 0; margin-left: 12px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"/>
+            <ui:Label text="ENTER" style="background-color: rgb(255, 255, 255); border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; color: rgb(0, 0, 0); padding-left: 10px; padding-top: 10px; padding-right: 10px; padding-bottom: 10px; margin-top: 0; margin-right: 12px; margin-bottom: 0; margin-left: 12px; -unity-font-definition: url(&quot;project://database/Assets/Assets/Font/Oxanium-ExtraBold.ttf?fileID=12800000&amp;guid=f54570dcf9ada814dbdbb451b2409ca6&amp;type=3#Oxanium-ExtraBold&quot;);"/>
+            <ui:Label text="A" style="background-color: rgb(255, 255, 255); border-top-left-radius: 40px; border-top-right-radius: 40px; border-bottom-right-radius: 40px; border-bottom-left-radius: 40px; color: rgb(0, 0, 0); padding-top: 20px; padding-right: 25px; padding-bottom: 20px; padding-left: 25px; margin-top: 0; margin-right: 12px; margin-bottom: 0; margin-left: 12px; -unity-font-definition: url(&quot;project://database/Assets/Assets/Font/Oxanium-ExtraBold.ttf?fileID=12800000&amp;guid=f54570dcf9ada814dbdbb451b2409ca6&amp;type=3#Oxanium-ExtraBold&quot;);"/>
+            <ui:Label text="to start the game" style="margin-top: 0; margin-right: 12px; margin-bottom: 0; margin-left: 12px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;"/>
+        </ui:GroupBox>
+    </ui:VisualElement>
 </ui:UXML>

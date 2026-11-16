@@ -136,6 +136,7 @@ public class EnemyController : EntityBehaviour
 		if (GlobalVariable.Instance != null) GlobalVariable.enemyCount--;
 
 		Debug.Log($"{name} is Eliminated");
-		Destroy(gameObject);
+		// Destroy(gameObject);
+		gameObject.SetActive(false);
 	}
 }

@@ -59,7 +59,6 @@ public class HUD : MonoBehaviour
 			BindUIElement();
 
 			if (GlobalVariable.Instance != null)
-				// rootVisualElement.SetEnabled(GlobalVariable.gameStarted);
 				rootVisualElement.visible = GlobalVariable.gameStarted;
 		}
 	}

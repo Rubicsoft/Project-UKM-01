@@ -62,6 +62,7 @@ public class PlayerController : EntityBehaviour
 		EventBus.SetPlayerActive += gameObject.SetActive;
 		attackModeInput.performed += AttackModeActive;
 		OnEntityHit += OnPlayerDamage;
+		GlobalVariable.ResetGameState += OnPlayerStateReset;
 	}
 
 	private void OnDisable()
@@ -69,6 +70,7 @@ public class PlayerController : EntityBehaviour
 		EventBus.SetPlayerActive -= gameObject.SetActive;
 		attackModeInput.performed -= AttackModeActive;
 		OnEntityHit -= OnPlayerDamage;
+		GlobalVariable.ResetGameState -= OnPlayerStateReset;
 	}
 
 	private void Start()
@@ -120,9 +122,6 @@ public class PlayerController : EntityBehaviour
 		if (GlobalVariable.Instance != null) if (!GlobalVariable.playerMovable) return;
 
 		ActivateBlastMode(blastDuration, minRequiredBlastOrb, blastAudio);
-
-		// if (GlobalVariable.Instance != null)
-			// GlobalVariable.playerOrbCount = orbCount;
 	}
 
 	private void OnPlayerDamage(GameObject hitEntity)
@@ -135,9 +134,19 @@ public class PlayerController : EntityBehaviour
 		if (GlobalVariable.Instance != null)
 		{
 			GlobalVariable.playerMovable = false;
+			GlobalVariable.gameOver = true;
 			GlobalVariable.OnGameOver?.Invoke();
 		}
 
 		Debug.Log("Player died");
+	}
+
+	private void OnPlayerStateReset()
+	{
+		bodyRigidBody.linearVelocity = Vector3.zero;
+		playerRenderer.enabled = true;
+		cameraFollow = true;
+
+		Debug.Log("Player state reset");
 	}
 }
